@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Http\Requests\Public\Store;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class StoreTransactionFeedBackRequest extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     */
+    public function rules(): array
+    {
+        return [
+            'rate' => ['required', 'in:SANGAT_SULIT,SULIT,BIASA_AJA,MUDAH,SANGAT_MUDAH'],
+            'review' => ['required', 'string', 'max:255'],
+        ];
+    }
+}

@@ -1,0 +1,226 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Documentation API",
+        "version": "1.0"
+    },
+    "paths": {
+        "/api/admin/city-destination": {
+            "get": {
+                "tags": [
+                    "City Destination"
+                ],
+                "summary": "List city destination",
+                "operationId": "c6a6292ca393e1bc24c681fb90b96808",
+                "responses": {
+                    "200": {
+                        "description": "A list of City Destination"
+                    },
+                    "default": {
+                        "description": "an \"unexpected\" error"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "City Destination"
+                ],
+                "summary": "Create a new city destination",
+                "operationId": "29ec7c428082c7f015227e9fa5a12cf8",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "country": {
+                                        "description": "The country of the city destination",
+                                        "type": "string"
+                                    },
+                                    "name": {
+                                        "description": "The name of the city destination",
+                                        "type": "string"
+                                    },
+                                    "hexa": {
+                                        "description": "Hexadecimal color code",
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "description": {
+                                        "description": "Description of the city destination",
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "image": {
+                                        "description": "Image file of the city destination",
+                                        "type": "string",
+                                        "format": "binary",
+                                        "nullable": true
+                                    }
+                                },
+                                "type": "object"
+                            },
+                            "example": {
+                                "country": "USA",
+                                "name": "New York",
+                                "hexa": "#FFFFFF",
+                                "description": "A beautiful city",
+                                "image": null
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "City Destination Created Successfully"
+                    },
+                    "400": {
+                        "description": "Bad Request"
+                    },
+                    "500": {
+                        "description": "Internal Server Error"
+                    }
+                }
+            }
+        },
+        "/api/admin/city-destination/{uuid}": {
+            "get": {
+                "tags": [
+                    "City Destination"
+                ],
+                "summary": "Get a city destination by UUID",
+                "operationId": "f2dfd996b62e1052e565b2fc09488d3e",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "description": "UUID of the city destination",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "City Destination found"
+                    },
+                    "404": {
+                        "description": "City Destination not found"
+                    },
+                    "500": {
+                        "description": "Internal Server Error"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "City Destination"
+                ],
+                "summary": "Update a city destination",
+                "operationId": "1df9996aa1c09682b76a669f9afcac0f",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "description": "UUID of the city destination",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "country",
+                                    "name"
+                                ],
+                                "properties": {
+                                    "country": {
+                                        "description": "The country of the city destination",
+                                        "type": "string"
+                                    },
+                                    "name": {
+                                        "description": "The name of the city destination",
+                                        "type": "string"
+                                    },
+                                    "hexa": {
+                                        "description": "Hexadecimal color code",
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "description": {
+                                        "description": "Description of the city destination",
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "image": {
+                                        "description": "Image file of the city destination",
+                                        "type": "string",
+                                        "format": "binary",
+                                        "nullable": true
+                                    }
+                                },
+                                "type": "object"
+                            },
+                            "example": {
+                                "country": "USA",
+                                "name": "New York",
+                                "hexa": "#FFFFFF",
+                                "description": "A beautiful city",
+                                "image": null
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "City Destination Updated Successfully"
+                    },
+                    "400": {
+                        "description": "Bad Request"
+                    },
+                    "404": {
+                        "description": "City Destination not found"
+                    },
+                    "500": {
+                        "description": "Internal Server Error"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "City Destination"
+                ],
+                "summary": "Delete a city destination",
+                "operationId": "3eb089351d5c26c316156964aeed3187",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "description": "UUID of the city destination",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "City Destination Deleted Successfully"
+                    },
+                    "404": {
+                        "description": "City Destination not found"
+                    },
+                    "500": {
+                        "description": "Internal Server Error"
+                    }
+                }
+            }
+        }
+    }
+}
